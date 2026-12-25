@@ -1,2 +1,2 @@
-# NAME:
-# STUDENT ID:
+# NAME: ตรัยบุณณ์​ เกิดส่ง
+# STUDENT ID: 690610682
