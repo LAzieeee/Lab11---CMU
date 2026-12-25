@@ -13,9 +13,8 @@ int drawCard(void){
 
 int calScore(int x,int y,int z){
 	int score;
-	score = (x + y + z) % 10;
+	score = (cardScores[x] + cardScores[y] + cardScores[z]) % 10;
 	return score;
-	
 }
 
 int findYugiAction(int s){	
@@ -52,7 +51,7 @@ int main(){
 	
 	cout << "---------ORE NO TURN, DRAW!!!------------\n";
 	cout << "Your cards: " << cardNames[playerCards[0]] << " " << cardNames[playerCards[1]] << "\n";
-	playerScore = calScore(cardScores[playerCards[0]],cardScores[playerCards[1]],cardScores[playerCards[2]]);
+	playerScore = calScore(playerCards[0],playerCards[1],playerCards[2]);
 	cout << "Your score: " << playerScore << "\n";
 	do{
 		cout << "(1) Destiny draw (2) Stay, SELECT: ";
@@ -60,7 +59,7 @@ int main(){
 	}while(playerAction != 1 && playerAction != 2);
 	if(playerAction == 1){
 		playerCards[2] = drawCard();
-	    playerScore = calScore(cardScores[playerCards[0]],cardScores[playerCards[1]],cardScores[playerCards[2]]);
+	    playerScore = calScore(playerCards[0],playerCards[1],playerCards[2]);
 		cout << "Player draws the 3rd card!!!" << "\n";
 		cout << "Your 3rd card: " << cardNames[playerCards[2]] <<"\n";
 		cout << "Your new score: " << playerScore << "\n";
@@ -70,12 +69,12 @@ int main(){
 	
 	cout << "---------YUGI'S TURN, DRAW!!!------------\n";
 	cout << "Yugi's cards: " << cardNames[yugiCards[0]] << " " << cardNames[yugiCards[1]] << "\n";
-	yugiScore = calScore(cardScores[yugiCards[0]], cardScores[yugiCards[1]], cardScores[yugiCards[2]]);
+	yugiScore = calScore(yugiCards[0], yugiCards[1], yugiCards[2]);
 	cout << "Yugi's score: " << yugiScore << "\n";
 	yugiAction = findYugiAction(yugiScore);
 	if(yugiAction == 1){
 	    yugiCards[2] = drawCard();
-	    yugiScore = calScore(cardScores[yugiCards[0]], cardScores[yugiCards[1]], cardScores[yugiCards[2]]);
+	    yugiScore = calScore(yugiCards[0], yugiCards[1], yugiCards[2]);
 		cout << "Yugi draws the 3rd card!!!\n";
 		cout << "Yugi's 3rd card: " << cardNames[yugiCards[2]] << "\n";
 		cout << "Yugi's new score: " << yugiScore << "\n";
