@@ -23,7 +23,7 @@ int findYugiAction(int s){
 	    return 1; 
 	int x = rand() % 100;
 	if (s >= 6 && s <= 8) {
-	    if (x <= 69) {
+	    if (x < 69) {
 	    return 1;
 	    } else {
             return 2;
